@@ -1,0 +1,6 @@
+
+python-dotenv
+openai
+agno
+typer
+pydantic
