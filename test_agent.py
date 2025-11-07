@@ -53,7 +53,7 @@ def test_query(description: str, query: str, show_input: bool = False):
 def main():
     """Run all test cases."""
     print("\n" + "=" * 70)
-    print("COMEDIC PHILOSOPHY AGENT - GUARDRAILS + STRUCTURED OUTPUT DEMO")
+    print("✨🧙🏼‍♂️🤣 ShamanAI, Comedic Philosophy Agent Demonstration")
     print("=" * 70)
     print("\nExpect hilarious 5-word meme answers to deep questions! 😂")
     print("6 key tests showcasing all security features:\n")

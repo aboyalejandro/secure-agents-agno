@@ -1,7 +1,3 @@
-"""
-ShamanAI, Comedic Philosophy Agent with Multiple Guardrails.
-"""
-
 import os
 from dotenv import load_dotenv
 from agno.agent import Agent

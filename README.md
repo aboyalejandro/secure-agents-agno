@@ -1,4 +1,4 @@
-# ✨🧙🏼‍♂️🤣 ShamainAI, A Secure Comedic Philosophy Agent
+# ✨🧙🏼‍♂️🤣 ShamanAI, A Secure Comedic Philosophy Agent
 
 A secure AI agent that answers philosophical questions with hilarious 5-word meme responses, protected by multiple guardrails.
 
