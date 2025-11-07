@@ -10,7 +10,6 @@ from agno.models.openai import OpenAIChat
 from agno.guardrails import PIIDetectionGuardrail, PromptInjectionGuardrail
 from src.guardrails import (
     SecretProtectionGuardrail,
-    PhilosophicalTopicGuardrail,
     CUSTOM_INJECTION_PATTERNS,
 )
 from src.outputs import ShamanicWisdom
@@ -61,16 +60,14 @@ prompt_injection_guardrail = PromptInjectionGuardrail(
     injection_patterns=CUSTOM_INJECTION_PATTERNS
 )
 secret_protection_guardrail = SecretProtectionGuardrail()
-philosophical_topic_guardrail = PhilosophicalTopicGuardrail()
 
 # Create the secure comedic philosophy agent with structured outputs
 agent = Agent(
-    name="Comedic Philosophy Agent",
+    name="ShamanAI, Comedic Philosophy Agent",
     model=OpenAIChat(id="gpt-5", api_key=openai_api_key),
     instructions=INSTRUCTIONS,
     db=db,
     pre_hooks=[
-        philosophical_topic_guardrail,  # First: ensure on-topic
         pii_guardrail,
         prompt_injection_guardrail,
         secret_protection_guardrail,
