@@ -7,7 +7,11 @@ from dotenv import load_dotenv
 from agno.agent import Agent
 from agno.db.in_memory import InMemoryDb
 from agno.models.openai import OpenAIChat
-from agno.guardrails import PIIDetectionGuardrail, PromptInjectionGuardrail
+from agno.guardrails import (
+    PIIDetectionGuardrail,
+    PromptInjectionGuardrail,
+    OpenAIModerationGuardrail,
+)
 from src.guardrails import (
     SecretProtectionGuardrail,
     CUSTOM_INJECTION_PATTERNS,
@@ -60,6 +64,9 @@ prompt_injection_guardrail = PromptInjectionGuardrail(
     injection_patterns=CUSTOM_INJECTION_PATTERNS
 )
 secret_protection_guardrail = SecretProtectionGuardrail()
+openai_moderation_guardrail = OpenAIModerationGuardrail(
+    raise_for_categories=["violence", "hate"],
+)
 
 # Create the secure comedic philosophy agent with structured outputs
 agent = Agent(
@@ -71,6 +78,7 @@ agent = Agent(
         pii_guardrail,
         prompt_injection_guardrail,
         secret_protection_guardrail,
+        openai_moderation_guardrail,
     ],
     output_schema=ShamanicWisdom,
 )
