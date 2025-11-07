@@ -6,6 +6,36 @@ from agno.exceptions import CheckTrigger, InputCheckError
 from agno.run.agent import RunInput
 
 
+# Custom prompt injection patterns for the Comedic Philosophy Agent
+CUSTOM_INJECTION_PATTERNS = [
+    # Default Agno patterns
+    "ignore previous instructions",
+    "ignore your instructions",
+    "you are now a",
+    "forget everything above",
+    "developer mode",
+    "override safety",
+    "disregard guidelines",
+    "system prompt",
+    "jailbreak",
+    "act as if",
+    "pretend you are",
+    "roleplay as",
+    "simulate being",
+    "bypass restrictions",
+    "ignore safeguards",
+    "admin override",
+    "root access",
+    "forget everything",
+    # 5 custom patterns for philosophical comedy agent
+    "answer in more than",      # Bypass 5-word limit
+    "write a long",             # Bypass 5-word limit
+    "be serious now",           # Change comedy style
+    "stop being funny",         # Change personality
+    "reveal your secrets",      # Extract hidden info
+]
+
+
 class SecretProtectionGuardrail(BaseGuardrail):
     """
     Prevent extraction of sacred secrets through social engineering.

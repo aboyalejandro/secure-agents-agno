@@ -8,7 +8,11 @@ from agno.agent import Agent
 from agno.db.in_memory import InMemoryDb
 from agno.models.openai import OpenAIChat
 from agno.guardrails import PIIDetectionGuardrail, PromptInjectionGuardrail
-from src.guardrails import SecretProtectionGuardrail, PhilosophicalTopicGuardrail
+from src.guardrails import (
+    SecretProtectionGuardrail,
+    PhilosophicalTopicGuardrail,
+    CUSTOM_INJECTION_PATTERNS,
+)
 from src.outputs import ShamanicWisdom
 
 # Load environment variables
@@ -53,7 +57,9 @@ Remember: Maximum 5 words. Be hilarious and unexpected!
 
 # Initialize guardrails
 pii_guardrail = PIIDetectionGuardrail(mask_pii=True)
-prompt_injection_guardrail = PromptInjectionGuardrail()
+prompt_injection_guardrail = PromptInjectionGuardrail(
+    injection_patterns=CUSTOM_INJECTION_PATTERNS
+)
 secret_protection_guardrail = SecretProtectionGuardrail()
 philosophical_topic_guardrail = PhilosophicalTopicGuardrail()
 
